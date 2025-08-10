@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Herramientas | ADJurs Group</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --primary-light: #2a4365;
+            --accent: #ecc94b;
+            --text: #1a202c;
+            --text-light: #4a5568;
+            --bg: #f7fafc;
+            --white: #ffffff;
+            --header-height: 90px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background: var(--bg);
+            padding-top: var(--header-height);
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--text);
+        }
+        
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            height: var(--header-height);
+            display: flex;
+            align-items: center;
+            padding: 0 3rem;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s;
+        }
+        
+        .logo-container:hover {
+            transform: scale(1.03);
+        }
+        
+        .logo-img {
+            height: 50px;
+            margin-right: 15px;
+        }
+        
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        
+        .logo-text span {
+            color: var(--accent);
+        }
+        
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .nav-link {
+            font-weight: 600;
+            padding: 0 1rem;
+            color: var(--text);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            height: var(--header-height);
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        .nav-link i {
+            margin-right: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .nav-link.active {
+            color: var(--primary);
+        }
+        
+        /* Menú móvil */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+        
+        /* Hero */
+        .tools-hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            padding: 10rem 2rem 6rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tools-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover;
+            opacity: 0.15;
+        }
+        
+        .tools-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        
+        .tools-hero p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+        }
+        
+        /* Tool Categories */
+        .tool-categories {
+            display: flex;
+            justify-content: center;
+            margin: 3rem auto;
+            max-width: 800px;
+            background: var(--white);
+            border-radius: 50px;
+            padding: 0.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .tool-category {
+            padding: 0.8rem 2rem;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-light);
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+        
+        .tool-category.active {
+            color: var(--white);
+            background: var(--primary);
+            box-shadow: 0 5px 15px rgba(26, 54, 93, 0.2);
+        }
+        
+        /* Tools Container */
+        .tools-container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+        
+        /* Tool Card */
+        .tool-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+        
+        .tool-image {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .tool-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .tool-card:hover .tool-image img {
+            transform: scale(1.05);
+        }
+        
+        .tool-content {
+            padding: 2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .tool-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        .tool-type {
+            background: rgba(26, 54, 93, 0.1);
+            color: var(--primary);
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .tool-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+        
+        .tool-description {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+            flex: 1;
+        }
+        
+        .tool-features {
+            margin-bottom: 1.5rem;
+        }
+        
+        .tool-feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+        }
+        
+        .tool-feature i {
+            margin-right: 10px;
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--primary);
+            color: var(--white);
+            padding: 5rem 2rem 3rem;
+            text-align: center;
+            margin-top: 5rem;
+        }
+        
+        .footer-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+        
+        .footer-logo span {
+            color: var(--accent);
+        }
+        
+        .footer-description {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-link {
+            color: rgba(255,255,255,0.8);
+            transition: color 0.3s;
+            font-size: 1.1rem;
+        }
+        
+        .footer-link:hover {
+            color: var(--accent);
+        }
+        
+        .copyright {
+            opacity: 0.7;
+            font-size: 0.9rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .header {
+                padding: 0 2rem;
+            }
+            
+            .tools-container {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                padding: 0 1.5rem;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav {
+                position: fixed;
+                top: var(--header-height);
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                flex-direction: column;
+                align-items: center;
+                padding: 2rem;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+                transform: translateY(-100%);
+                transition: transform 0.3s;
+                z-index: 999;
+            }
+            
+            .nav.open {
+                transform: translateY(0);
+            }
+            
+            .nav-link {
+                height: auto;
+                padding: 1rem 0;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .tools-hero {
+                padding: 8rem 1.5rem 4rem;
+            }
+            
+            .tools-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .tool-categories {
+                flex-wrap: wrap;
+                border-radius: 15px;
+            }
+            
+            .tool-category {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.9rem;
+            }
+            
+            .tools-container {
+                grid-template-columns: 1fr;
+                padding: 0 1.5rem;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="mainHeader">
+        <div class="header-container">
+            <a href="index.html" class="logo-container">
+                <img src="https://i.ibb.co/Wv53tBd6/ADJgroup4.jpg" alt="ADJurs Group Logo" class="logo-img">
+                <div class="logo-text">ADJurs <span>Group</span></div>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav class="nav" id="mainNav">
+                <a href="index.html" class="nav-link">
+                    <i class="fas fa-home"></i> Inicio
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="tools-hero">
+        <h1>Nuestras Herramientas Esenciales</h1>
+        <p>Descubre los recursos que impulsan la innovación en ADJurs Group</p>
+    </section>
+
+    <!-- Tool Categories -->
+    <div class="tool-categories">
+        <div class="tool-category active" onclick="filterTools('all')">Todas</div>
+        <div class="tool-category" onclick="filterTools('technology')">Tecnología</div>
+        <div class="tool-category" onclick="filterTools('fashion')">Moda</div>
+        <div class="tool-category" onclick="filterTools('marketing')">Marketing</div>
+    </div>
+
+    <!-- Tools Container -->
+    <main class="tools-container">
+        <!-- Tecnología -->
+        <article class="tool-card" data-category="technology">
+            <div class="tool-image">
+                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Python">
+            </div>
+            <div class="tool-content">
+                <div class="tool-meta">
+                    <span class="tool-type">Tecnología</span>
+                    <span>ADJurs Technologi</span>
+                </div>
+                <h2 class="tool-title">Python</h2>
+                <p class="tool-description">El lenguaje de programación que impulsa nuestras soluciones educativas y sistemas backend con su versatilidad y potencia.</p>
+                
+                <div class="tool-features">
+                    <div class="tool-feature">
+                        <i class="fas fa-laptop-code"></i> Desarrollo de AeroType y CodeEduca
+                    </div>
+                    <div class="tool-feature">
+                        <i class="fas fa-brain"></i> Implementación de IA educativa
+                    </div>
+                    <div class="tool-feature">
+                        <i class="fas fa-server"></i> Backend robusto y escalable
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <article class="tool-card" data-category="technology">
+            <div class="tool-image">
+                <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="JavaScript">
+            </div>
+            <div class="tool-content">
+                <div class="tool-meta">
+                    <span class="tool-type">Tecnología</span>
+                    <span>ADJurs Technologi</span>
+                </div>
+                <h2 class="tool-title">JavaScript</h2>
+                <p class="tool-description">El lenguaje que da vida a nuestras interfaces interactivas y experiencias de usuario fluidas.</p>
+                
+                <div class="tool-features">
+                    <div class="tool-feature">
+                        <i class="fas fa-desktop"></i> Desarrollo frontend avanzado
+                    </div>
+                    <div class="tool-feature">
+                        <i class="fas fa-mobile-alt"></i> Aplicaciones web responsivas
+                    </div>
+                    <div class="tool-feature">
+                        <i class="fas fa-bolt"></i> Interactividad en tiempo real
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Moda - Imágenes mejoradas -->
+        <article class="tool-card" data-category="fashion">
+            <div class="tool-image">
+                <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Estilo Oversize">
+            </div>
+            <div class="tool-content">
+                <div class="tool-meta">
+                    <span class="tool-type">Moda</span>
+                    <span>ADJurs Empire</span>
+                </div>
+                <h2 class="tool-title">Colección Oversize</h2>
+                <p class="tool-description">Nuestro estilo signature que combina comodidad y tendencia en prendas amplias y versátiles.</p>
+                
+                <div class="tool-features">
+                    <div class="tool-feature">
+                        <i class="fas fa-tshirt"></i> Sudaderas y camisetas oversize
+                    </div>
+                    <div class="tool-feature">
+                        <i class="fas fa-user-tie"></i> Siluetas urbanas contemporáneas
+                    </div>
+                    <div class="tool-feature">
+                        <i class="fas fa-palette"></i> Variedad de colores y estampados
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <article class="tool-card" data-category="fashion">
+            <div class="tool-image">
+                <img src="https://orlandoleathercraft.com/cdn/shop/files/NeceserR1Black01.webp?v=1685930643" alt="Accesorios de cuero">
+            </div>
+            <div class="tool-content">
+                <div class="tool-meta">
+                    <span class="tool-type">Moda</span>
+                    <span>ADJurs Empire</span>
+                </div>
+                <h2 class="tool-title">Accesorios Premium</h2>
+                <p class="tool-description">Detalles en cuero que elevan cualquier look con elegancia y durabilidad.</p>
+                
+                <div class="tool-features">
+                    <div class="tool-feature">
+                        <i class="fas fa-ring"></i> Pulseras y cinturones artesanales
+                    </div>
+                    <div class="tool-feature">
+                        <i class="fas fa-hat-cowboy"></i> Complementos en cuero genuino
+                    </div>
+                    <div class="tool-feature">
+                        <i class="fas fa-star"></i> Acabados premium exclusivos
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Marketing -->
+        <article class="tool-card" data-category="marketing">
+            <div class="tool-image">
+                <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Canva">
+            </div>
+            <div class="tool-content">
+                <div class="tool-meta">
+                    <span class="tool-type">Marketing</span>
+                    <span>Media ADJ</span>
+                </div>
+                <h2 class="tool-title">Canva Pro</h2>
+                <p class="tool-description">Nuestra plataforma clave para diseño gráfico rápido y profesional con resultados impactantes.</p>
+                
+                <div class="tool-features">
+                    <div class="tool-feature">
+                        <i class="fas fa-pencil-ruler"></i> Diseño de logos y branding
+                    </div>
+                    <div class="tool-feature">
+                        <i class="fas fa-ad"></i> Creación de publicaciones para redes
+                    </div>
+                    <div class="tool-feature">
+                        <i class="fas fa-photo-video"></i> Plantillas profesionales
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <article class="tool-card" data-category="marketing">
+            <div class="tool-image">
+                <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Adobe Creative Cloud">
+            </div>
+            <div class="tool-content">
+                <div class="tool-meta">
+                    <span class="tool-type">Marketing</span>
+                    <span>Media ADJ</span>
+                </div>
+                <h2 class="tool-title">Adobe Creative Suite</h2>
+                <p class="tool-description">Herramientas profesionales para diseño avanzado y producción multimedia de alta calidad.</p>
+                
+                <div class="tool-features">
+                    <div class="tool-feature">
+                        <i class="fas fa-crop-alt"></i> Photoshop para edición avanzada
+                    </div>
+                    <div class="tool-feature">
+                        <i class="fas fa-pen-fancy"></i> Illustrator para diseño vectorial
+                    </div>
+                    <div class="tool-feature">
+                        <i class="fas fa-film"></i> Premiere para producción de video
+                    </div>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-logo">ADJurs <span>Group</span></div>
+        <p class="footer-description">Innovando en tecnología, moda y marketing digital</p>
+        
+
+        <p class="copyright">&copy; <span id="current-year"></span> ADJurs Group. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // Menú móvil
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('open');
+        });
+        
+        // Año actual
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+        
+        // Filtrado de herramientas
+        function filterTools(category) {
+            const tabs = document.querySelectorAll('.tool-category');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            const tools = document.querySelectorAll('.tool-card');
+            tools.forEach(tool => {
+                if(category === 'all' || tool.dataset.category === category) {
+                    tool.style.display = 'flex';
+                } else {
+                    tool.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
